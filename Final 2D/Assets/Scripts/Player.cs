@@ -8,9 +8,11 @@ public class Player : MonoBehaviour
     [SerializeField] private GameController _gameController;
     // Add member variables to store references to this GameObject's 
     //      Rigidbody, Animator, and SpriteRenderer. **DONE**
+    [SerializeField] private Collider2D _collider;
     [SerializeField] private Rigidbody2D _rigidBody;
     [SerializeField] private Animator _animator;
     [SerializeField] private SpriteRenderer _renderer;
+    
     [SerializeField] private float _speed;
     [SerializeField] private float _jump;
 
@@ -78,11 +80,9 @@ public class Player : MonoBehaviour
 
         }
 
-        if (Input.GetKey(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            _animator.SetTrigger("kick");
-            _animator.SetBool("walk", false);
-            _animator.SetBool("idle", false);
+            Kick();
         }
        
 
@@ -97,6 +97,13 @@ public class Player : MonoBehaviour
 
 
         // Either activate left or right kick based on character facing
+        if (_facingLeft){
+            _kickLeft.SetActive(true);
+        }
+             
+        else{
+            _kickRight.SetActive(true);
+        }
     }
 
     // ------------------------------------------------------------------------

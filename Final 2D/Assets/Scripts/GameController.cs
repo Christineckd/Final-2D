@@ -14,9 +14,9 @@ public class GameController : MonoBehaviour
     // This variable should be editable from the inspector.
     [SerializeField] private List<GameObject> _requiredItems = new List<GameObject>();
 
-    private int _commonPoints;
-    private int _uncommonPoints;
-    private int _rarePoints;
+    public int _commonPoints;
+    public int _uncommonPoints;
+    public int _rarePoints;
     private float _timeRemaining;
     private bool _runGame;
 
@@ -61,6 +61,7 @@ public class GameController : MonoBehaviour
 
         _timeRemaining = _maxTimeSeconds;
         _hud.UpdateTimerText(_timeRemaining);
+    
     }
 
     // ------------------------------------------------------------------------
@@ -91,17 +92,26 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     // You will need to ADD PARAMETERS to this method to represent the GameObject
     //  kicked and the rarity of that object.
-    public void RecordChecklistKick(GameObject item)
+    
+    public void RecordChecklistKick(GameObject _item, ItemRarity rarity)
     {
         // Use a switch statement.
         // Based on the rarity of the object kicked, change the number of points
         //      for that rarity category.
-         if (_runGame)
-        {
-            _hud.KickedItem(item);
-        }
+         switch(rarity)
+         {
+            case ItemRarity._common: _commonPoints ++; break;
+            case ItemRarity._uncommon: _uncommonPoints ++; break;
+            case ItemRarity._rare: _rarePoints ++; break;
+         }
+
+        
+
 
         // Tell the HUD what item was kicked, and how many points we now have.
+       
+            _hud.KickedItem(_item);
+    
         
     }
 }

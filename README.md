@@ -1,7 +1,7 @@
 # GDIM 31 Final: 2D
 ## Devlogs
 ### Milestone 1
-The problem I had during this Milestone is that my cat keep falling though the ground. I had the Collider 2D on both of them but it still did not work. At last I add a Rigid body to my ground and that did the trick. But I still have some problem after I build my project. For some resons my game scene is too large for itch so the player can't see the timer and scoring UI. I cahnged the size to 960*600pix but it dousent work.
+The problem I had during this Milestone is that my cat keep falling though the ground. I had the Collider 2D on both of them but it still did not work. At last I add a Rigid body to my ground and that did the trick. Also, I had some problem after I build my project.By following the instructions in week10 pre-learning, I changed the size of Game window to 960*600pix. This make my export too big for itch. I don't want to build the game again so I gange the window size in itch instead.
 
 ### Milestone 2
 TODO.

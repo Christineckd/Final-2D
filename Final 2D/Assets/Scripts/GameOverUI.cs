@@ -6,6 +6,10 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private GameController _gameController;
     // Add member variables to store references to the Text Components for the
     //      various points texts.
+    [SerializeField] private TMP_Text _finalScoreText;
+    [SerializeField] private TMP_Text _finalCommonText;
+    [SerializeField] private TMP_Text _finalUncommonText;
+    [SerializeField] private TMP_Text _finalRareText;
 
     private string _itemString = "Final score: ";
 
@@ -15,6 +19,10 @@ public class GameOverUI : MonoBehaviour
         gameObject.SetActive(true);
 
         // Update the points text with the final scores.
+        _finalCommonText.text = $"Common: {commonPoints}";
+        _finalUncommonText.text = $"Uncommon: {uncommonPoints}";
+        _finalRareText.text = $"Rare: {rarePoints}";
+        _finalScoreText.text = _itemString + finalPoints;
     }
 
     // ------------------------------------------------------------------------
